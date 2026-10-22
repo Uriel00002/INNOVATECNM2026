@@ -1,0 +1,54 @@
+/* Galerías de participantes — InnovaTecNM 2026 */
+.participantes-section { padding-top: 2rem; padding-bottom: 4rem; }
+.galeria-participantes { margin: 0 auto 2rem; border: 1px solid #dfe6ef; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 8px 24px rgba(10,37,70,.08); }
+.galeria-participantes-cabecera { display: flex; align-items: center; gap: 1rem; padding: 1.3rem 1.5rem; background: #123e72; color: #fff; }
+.galeria-participantes-cabecera small { display: block; font-size: .7rem; font-weight: 800; letter-spacing: .13em; opacity: .8; }
+.galeria-participantes-cabecera h3 { font-size: 1.25rem; margin: .1rem 0 0; font-weight: 800; }
+.galeria-participantes-icono { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 12px; background: rgba(255,255,255,.14); font-size: 1.35rem; }
+.galeria-participantes-control { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1.3rem; padding: 1rem 1.5rem; background: #f3f7fc; }
+.galeria-participantes-control strong { color: #213b5a; font-size: .95rem; }
+.galeria-participantes-indicacion { color: #52647a; font-size: .84rem; margin-right: auto; }
+.galeria-participantes-boton { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-width: 104px; background: #123e72; color: #fff; padding: .62rem 1rem; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; transition: background .2s; }
+.galeria-participantes-boton:hover, .galeria-participantes-boton:focus-visible { background: #205eaa; }
+.galeria-participantes-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(215px,1fr)); gap: 1.25rem; padding: 1.4rem; }
+.galeria-participantes-grid[hidden] { display: none !important; }
+.galeria-participantes-tarjeta { margin: 0; min-width: 0; background: #fff; border: 1px solid #e1e7ee; border-radius: 13px; overflow: hidden; box-shadow: 0 4px 14px rgba(10,37,70,.08); }
+.galeria-participantes-voltear { display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; background: none; cursor: pointer; perspective: 1100px; }
+.galeria-participantes-interior { display: block; width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform .6s ease; }
+.galeria-participantes-voltear:hover .galeria-participantes-interior, .galeria-participantes-tarjeta.girada .galeria-participantes-interior { transform: rotateY(180deg); }
+.galeria-participantes-cara { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+.galeria-participantes-frente { background: #e9eef5; }
+.galeria-participantes-frente img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.galeria-participantes-reverso { flex-direction: column; padding: 1rem; gap: .5rem; text-align: center; transform: rotateY(180deg); background: linear-gradient(145deg,#143d6b,#0c294c); color: white; }
+.galeria-participantes-reverso-icono { font-size: 1.6rem; color: #e0bb64; }
+.galeria-participantes-reverso-etiqueta { font-size: .66rem; font-weight: 800; letter-spacing: .1em; color: #e0bb64; }
+.galeria-participantes-reverso-descripcion { font-size: .88rem; line-height: 1.45; overflow-wrap: anywhere; }
+.galeria-participantes-reverso-pista { font-size: .68rem; opacity: .7; }
+.galeria-participantes-pie { text-align: center; padding: .7rem .4rem; }
+.galeria-participantes-ampliar { color: #164b82; font-weight: 700; font-size: .82rem; text-decoration: none; }
+.galeria-participantes-ampliar:hover { text-decoration: underline; }
+.galeria-participantes-boton:focus-visible, .galeria-participantes-voltear:focus-visible, .galeria-participantes-ampliar:focus-visible { outline: 3px solid #bb8a29; outline-offset: 3px; }
+@media(max-width:600px) { .galeria-participantes-cabecera {padding: 1rem;} .galeria-participantes-control {padding: 1rem;} .galeria-participantes-boton {width:100%;} .galeria-participantes-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;padding:.8rem;} .galeria-participantes-reverso {padding:.5rem;gap:.2rem;} .galeria-participantes-reverso-descripcion {font-size:.72rem;} .galeria-participantes-reverso-pista {display:none;} }
+@media(max-width:380px) { .galeria-participantes-grid {grid-template-columns:1fr;} }
+@media(prefers-reduced-motion:reduce) { .galeria-participantes-interior {transition:none;} }
+
+
+.participantes-vermas {
+  background: #efefef;
+  border-top: 1px solid rgba(9, 40, 84, 0.08);
+  text-align: center;
+  padding: 1rem 1.25rem;
+  border-radius: 0 0 18px 18px;
+}
+
+.participantes-vermas a {
+  text-decoration: none;
+  color: var(--tecnm-gold);
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.participantes-vermas a:hover,
+.participantes-vermas a:focus {
+  opacity: 0.85;
+}

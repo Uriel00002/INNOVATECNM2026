@@ -83,7 +83,8 @@
     </div>
 
     <p class="participantes-intro">
-      Consulta la información de los participantes de InnovaTecNM 2026 por categoría.
+      Explora las fotografías de recepción, exhibición de proyectos y evaluaciones de InnovaTecNM 2026.
+      Selecciona <strong>Ver</strong> para desplegar una galería.
     </p>
 
 
@@ -95,13 +96,16 @@
         <div><small>PARTICIPANTES</small><h3 id="titulo-galeria-recepcion">Recepción</h3></div>
       </div>
       <div class="galeria-participantes-control">
-        <strong>Galería fotográfica · 13 imágenes</strong><span class="galeria-participantes-indicacion">Pasa el cursor o toca una imagen para girarla</span>
+        <strong>Galería fotográfica · 13 imágenes</strong><span class="galeria-participantes-indicacion"></span>
         <button class="galeria-participantes-boton" type="button"
           data-galeria="galeria-recepcion" aria-controls="galeria-recepcion" aria-expanded="false">
           <span class="galeria-participantes-texto">Ver</span> <i class="bi bi-chevron-down" aria-hidden="true"></i>
         </button>
       </div>
       <div id="galeria-recepcion" class="galeria-participantes-grid" hidden></div>
+      <div class="participantes-vermas">
+        <a href="./galeria.html#galeria-principal">Ver más...</a>
+      </div>
     </section>
 
     <section class="galeria-participantes" aria-labelledby="titulo-galeria-stands">
@@ -110,13 +114,16 @@
         <div><small>PARTICIPANTES</small><h3 id="titulo-galeria-stands">Stands y Evaluaciones</h3></div>
       </div>
       <div class="galeria-participantes-control">
-        <strong>Galería fotográfica · 124 imágenes</strong><span class="galeria-participantes-indicacion">Pasa el cursor o toca una imagen para girarla</span>
+        <strong>Galería fotográfica · 124 imágenes</strong><span class="galeria-participantes-indicacion"></span>
         <button class="galeria-participantes-boton" type="button"
           data-galeria="galeria-stands" aria-controls="galeria-stands" aria-expanded="false">
           <span class="galeria-participantes-texto">Ver</span> <i class="bi bi-chevron-down" aria-hidden="true"></i>
         </button>
       </div>
       <div id="galeria-stands" class="galeria-participantes-grid" hidden></div>
+      <div class="participantes-vermas">
+        <a href="./galeria.html#galeria-principal">Ver más...</a>
+      </div>
     </section>
 
     <!-- GALERÍA ADICIONAL: STANDS DÍA 2 -->
@@ -126,13 +133,16 @@
         <div><small>PARTICIPANTES</small><h3 id="titulo-galeria-stands-dia2">Stands Día 2</h3></div>
       </div>
       <div class="galeria-participantes-control">
-        <strong>Galería fotográfica · 109 imágenes</strong><span class="galeria-participantes-indicacion">Pasa el cursor o toca una imagen para girarla</span>
+        <strong>Galería fotográfica · 109 imágenes</strong><span class="galeria-participantes-indicacion"></span>
         <button class="galeria-participantes-boton" type="button"
           data-galeria="galeria-stands-dia2" aria-controls="galeria-stands-dia2" aria-expanded="false">
           <span class="galeria-participantes-texto">Ver</span> <i class="bi bi-chevron-down" aria-hidden="true"></i>
         </button>
       </div>
       <div id="galeria-stands-dia2" class="galeria-participantes-grid" hidden></div>
+      <div class="participantes-vermas">
+        <a href="./galeria.html#galeria-principal">Ver más...</a>
+      </div>
     </section>
 
 
@@ -140,27 +150,11 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/main.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      document.querySelectorAll(".btn-ver-tabla").forEach(function (boton) {
-        boton.addEventListener("click", function () {
-          const contenido = document.getElementById(boton.dataset.tabla);
-          if (!contenido) return;
-
-          const abrir = contenido.classList.contains("contenido-oculto");
-          contenido.classList.toggle("contenido-oculto", !abrir);
-          boton.classList.toggle("activo", abrir);
-          boton.setAttribute("aria-expanded", abrir ? "true" : "false");
-          boton.querySelector(".texto-ver").textContent = abrir ? "Ocultar" : "Ver";
-        });
-      });
-    });
-  </script>
 
   <script>
     // Galerías independientes de las tablas existentes de participantes.
     document.addEventListener("DOMContentLoaded", function () {
-      // Descripciones breves revisadas para cada fotografía.
+      // Descripciones breves para las fotografías (en orden de archivo).
       const descripciones = {
         "recepcion": [
                 "Participantes en un módulo de exhibición.",
@@ -445,11 +439,12 @@
 
           if (!contenedor.dataset.cargada) {
             const fragmento = document.createDocumentFragment();
+            let indice = 0;
             for (let numero = datos.inicio; numero <= datos.fin; numero++) {
               if (datos.omitidos && datos.omitidos.includes(numero)) continue;
               const ruta = datos.carpeta + "foto_" + String(numero).padStart(3, "0") + datos.extension;
-              const indice = numero - datos.inicio;
-              const descripcion = datos.textos[indice] || "Imagen de InnovaTecNM 2026";
+              const descripcion = datos.textos[indice] || "Fotografía de " + datos.titulo + " en InnovaTecNM 2026";
+              indice++;
               const tarjeta = document.createElement("figure");
               tarjeta.className = "galeria-participantes-tarjeta";
 
