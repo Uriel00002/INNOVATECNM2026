@@ -18,85 +18,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/memoria.css">
   <link rel="stylesheet" href="css/responsive.css">
-  <style>
-/* Estilos exclusivos de galeria.html */
-.gal-page {--g-blue:#102b4e;--g-gold:#c89b3c;--g-muted:#58687d;max-width:1550px;margin:0 auto;padding:170px clamp(16px,3vw,48px) 60px;color:var(--g-blue);}
-.gal-page *, .gal-viewer * {box-sizing:border-box;}
-.gal-page [hidden] {display:none!important;}
-.gal-hero {display:grid;grid-template-columns:1.25fr .75fr;overflow:hidden;border-radius:22px;background:#102b4e;color:white;box-shadow:0 16px 35px #102b4e20;min-height:260px;}
-.gal-hero-copy {padding:clamp(25px,4vw,55px);align-self:center;}
-.gal-kicker {display:block;font-size:.78rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:#efd08a;margin-bottom:12px;}
-.gal-hero h1 {font-size:clamp(2rem,3.8vw,3.45rem);font-weight:800;line-height:1.08;margin:0 0 14px;color:white;}
-.gal-hero p {color:#e3eaf3;max-width:610px;line-height:1.7;margin:0 0 24px;}
-.gal-stats {display:flex;gap:22px;flex-wrap:wrap;align-items:center;}
-.gal-stats span {font-size:.8rem;color:#dce6f4;}
-.gal-stats strong {font-size:1.65rem;color:#fff;display:block;line-height:1.2;}
-.gal-hero-image {min-height:230px;background:linear-gradient(90deg,#102b4e 0%,transparent 45%),url('img/galeria/desarrollo/certamen/01.webp') center/cover;}
-.gal-heading {display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 0 16px;flex-wrap:wrap;}
-.gal-heading h2 {font-size:clamp(1.35rem,2vw,1.7rem);font-weight:800;margin:0 0 4px;}
-.gal-heading p {margin:0;color:var(--g-muted);font-size:.94rem;}
-.gal-albums {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;}
-.gal-album {position:relative;display:block;overflow:hidden;border:1px solid #dfe6ef;border-radius:15px;text-align:left;padding:0;background:white;color:var(--g-blue);cursor:pointer;box-shadow:0 4px 15px #102b4e0a;transition:transform .2s,box-shadow .2s;}
-.gal-album:hover {transform:translateY(-4px);box-shadow:0 10px 25px #102b4e22;}
-.gal-album[aria-pressed=true] {outline:3px solid var(--g-gold);outline-offset:2px;}
-.gal-album img {width:100%;height:145px;object-fit:cover;display:block;}
-.gal-album-copy {display:block;padding:13px 13px 15px;}
-.gal-album-title {font-size:.98rem;font-weight:800;display:block;min-height:2.8em;line-height:1.35;}
-.gal-album-meta {display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:.79rem;color:var(--g-muted);margin-top:7px;}
-.gal-album-meta strong {color:var(--g-blue);}
-.gal-toolbar {display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px;}
-.gal-filter {border:1px solid #dbe3ed;border-radius:999px;background:#fff;color:#233c60;padding:9px 15px;font:inherit;font-size:.83rem;font-weight:700;cursor:pointer;}
-.gal-filter:hover {border-color:var(--g-blue);}
-.gal-filter[aria-pressed=true] {background:var(--g-blue);color:white;border-color:var(--g-blue);}
-.gal-results {font-size:.85rem;font-weight:600;color:var(--g-muted);}
-.gal-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
-.gal-photo {border:1px solid #e1e7ef;background:#fff;border-radius:14px;overflow:hidden;position:relative;padding:0;text-align:left;cursor:zoom-in;color:var(--g-blue);box-shadow:0 5px 15px #102b4e08;}
-.gal-photo img {width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s;}
-.gal-photo-label {display:block;padding:10px 13px;font-size:.82rem;font-weight:700;line-height:1.4;}
-.gal-more-wrap {text-align:center;margin-top:26px;}
-.gal-more {background:var(--g-blue);color:white;border:0;border-radius:10px;padding:12px 23px;font-weight:700;cursor:pointer;}
-.gal-more:hover {background:#1b396a;}
-.gal-page button:focus-visible,.gal-viewer button:focus-visible {outline:3px solid #c89b3c;outline-offset:3px;}
-.gal-viewer {border:0;background:#091b2e;color:white;width:min(1100px,96vw);max-width:96vw;max-height:96vh;border-radius:16px;padding:0;box-shadow:0 20px 70px #0008;}
-.gal-viewer::backdrop {background:#061425dd;}
-.gal-view-head {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;}
-.gal-view-head p {margin:0;color:#dce6f4;font-size:.9rem;}
-.gal-view-head strong {display:block;color:white;font-size:1.05rem;}
-.gal-viewer button {border:1px solid #ffffff40;background:#ffffff12;color:white;border-radius:10px;min-width:42px;min-height:42px;cursor:pointer;font-size:1.4rem;line-height:1;}
-.gal-viewer button:hover {background:#ffffff30;}
-.gal-view-stage {position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:10px;align-items:center;padding:0 12px 15px;}
-.gal-view-stage img {display:block;width:100%;height:min(72vh,750px);object-fit:contain;background:#061425;border-radius:8px;}
-.gal-view-foot {padding:0 18px 16px;text-align:center;color:#dce6f4;font-size:.8rem;}
-@media(max-width:1200px){.gal-albums{grid-template-columns:repeat(3,minmax(0,1fr));}.gal-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
-@media(max-width:991px){.gal-page{padding-top:24px;}}
-@media(min-width:992px) and (max-width:1350px){.gal-page{padding-top:205px;}}
-@media(max-width:650px){.gal-hero{grid-template-columns:1fr;}.gal-hero-image{min-height:150px;background:linear-gradient(180deg,#102b4e 0%,transparent 45%),url('img/galeria/desarrollo/certamen/01-mini.webp') center/cover;}.gal-albums{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.gal-album img{height:110px;}.gal-album-copy{padding:10px;}.gal-album-title{font-size:.86rem;}.gal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.gal-photo-label{font-size:.72rem;padding:8px;}.gal-filter{font-size:.76rem;padding:8px 11px;}.gal-view-stage{grid-template-columns:35px minmax(0,1fr) 35px;gap:4px;padding:0 5px 10px;}.gal-viewer button{min-width:34px;min-height:38px;}.gal-view-stage img{height:min(62vh,650px);}}
-@media(prefers-reduced-motion:reduce){.gal-page *{transition:none!important;scroll-behavior:auto!important;}}
-
-/* Tarjetas 3D de fotografías, inspiradas en la sección Participantes. */
-.gal-photo {margin:0;min-width:0;cursor:default;overflow:hidden;}
-.gal-flip {display:block;width:100%;aspect-ratio:4/3;border:0;padding:0;background:none;perspective:1100px;cursor:pointer;border-radius:13px 13px 0 0;}
-.gal-flip-inner {position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s ease;}
-@media(hover:hover) and (pointer:fine){.gal-flip:hover .gal-flip-inner {transform:rotateY(180deg);}}
-.gal-flip:focus-visible .gal-flip-inner,.gal-photo.is-flipped .gal-flip-inner {transform:rotateY(180deg);}
-.gal-flip-face {position:absolute;inset:0;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:13px 13px 0 0;}
-.gal-flip-front {background:#e9eef5;}
-.gal-flip-front img {display:block;width:100%;height:100%;object-fit:cover;transform:none!important;}
-.gal-flip-back {transform:rotateY(180deg);flex-direction:column;gap:8px;padding:12px 15px;text-align:center;background:linear-gradient(145deg,#143d6b,#0c294c);color:white;}
-.gal-flip-mark {color:#e0bb64;font-size:1.45rem;line-height:1;}
-.gal-flip-tag {color:#e0bb64;font-weight:800;font-size:.68rem;letter-spacing:.1em;}
-.gal-flip-description {font-size:clamp(.78rem,1.15vw,.96rem);line-height:1.42;overflow-wrap:anywhere;}
-.gal-flip-hint {font-size:.68rem;color:#d8e4f1;}
-.gal-flip-front-hint {position:absolute;bottom:9px;right:9px;padding:5px 9px;border-radius:999px;color:white;background:#102b4ee8;font-size:.71rem;font-weight:700;}
-.gal-photo-footer {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;}
-.gal-photo-footer .gal-photo-label {padding:0;min-width:0;}
-.gal-open {flex:none;border:1px solid #d8e1ec;border-radius:8px;background:#f4f7fb;color:#164b82;font-weight:700;padding:6px 10px;font-size:.82rem;cursor:pointer;}
-.gal-open:hover {background:#102b4e;color:white;}
-.gal-view-description {color:white;font-size:.94rem;margin:0 0 7px;line-height:1.45;}
-@media(max-width:650px){.gal-flip-back{padding:7px;gap:4px;}.gal-flip-mark{font-size:1.1rem;}.gal-flip-tag{font-size:.57rem;}.gal-flip-description{font-size:.75rem;line-height:1.32;}.gal-flip-hint{display:none;}.gal-photo-footer{padding:8px;gap:5px;}.gal-open{font-size:.75rem;padding:5px 8px;}.gal-flip-front-hint{font-size:.63rem;bottom:6px;right:6px;}}
-@media(max-width:420px){.gal-grid{grid-template-columns:1fr;}.gal-flip-description{font-size:.95rem;}.gal-flip-back{padding:18px;gap:8px;}.gal-flip-tag{font-size:.68rem;}.gal-flip-mark{font-size:1.5rem;}}
-@media(prefers-reduced-motion:reduce){.gal-flip-inner{transition:none!important;}}
-  </style>
+  <link rel="stylesheet" href="css/galeria.css">
 </head>
 
 <body>
@@ -147,229 +69,61 @@
         <span class="gal-kicker">Memoria fotográfica · InnovaTecNM 2026</span>
         <h1 id="gal-title">Galería fotográfica</h1>
         <p>Explora los momentos que forman parte de las actividades de innovación, tecnología y creatividad de InnovaTecNM 2026.</p>
-        <div class="gal-stats"><span><strong>98</strong>Fotografías</span><span><strong>5</strong>Galerías</span></div>
+        <div class="gal-stats">
+          <span><strong>98</strong>Fotografías</span>
+          <span><strong>5</strong>Galerías</span>
+        </div>
       </div>
       <div class="gal-hero-image" role="img" aria-label="Fotografía del certamen de proyectos"></div>
     </section>
     <section aria-labelledby="gal-album-title">
-      <div class="gal-heading"><div><h2 id="gal-album-title">Explora por actividad</h2><p>Selecciona una galería para conocer su registro fotográfico.</p></div></div>
+      <div class="gal-heading">
+        <div>
+          <h2 id="gal-album-title">Explora por actividad</h2>
+          <p>Selecciona una galería para conocer su registro fotográfico.</p>
+        </div>
+      </div>
       <div class="gal-albums" id="gal-albums"></div>
     </section>
     <section aria-labelledby="gal-photo-title">
-      <div class="gal-heading"><div><h2 id="gal-photo-title">Todas las fotografías</h2><p>Pasa el mouse sobre una fotografía para leer su descripción. En celular, tócala. Usa Ver para ampliarla.</p></div><span class="gal-results" id="gal-results" role="status" aria-live="polite"></span></div>
+      <div class="gal-heading">
+        <div>
+          <h2 id="gal-photo-title">Todas las fotografías</h2>
+          <p>Pasa el mouse sobre una fotografía para leer su descripción. En celular, tócala. Usa Ver para ampliarla.</p>
+        </div>
+        <span class="gal-results" id="gal-results" role="status" aria-live="polite"></span>
+      </div>
       <div class="gal-toolbar" id="gal-filters" role="group" aria-label="Filtrar fotografías por actividad"></div>
       <div class="gal-grid" id="gal-grid"></div>
-      <div class="gal-more-wrap"><button type="button" class="gal-more" id="gal-more" hidden>Ver más fotografías &darr;</button></div>
+      <div class="gal-more-wrap">
+        <button type="button" class="gal-more" id="gal-more" hidden>Ver más fotografías &darr;</button>
+      </div>
       <noscript><p>Activa JavaScript para consultar la galería interactiva.</p></noscript>
     </section>
   </main>
   <dialog class="gal-viewer" id="gal-viewer" aria-labelledby="gal-view-title">
-    <div class="gal-view-head"><p><strong id="gal-view-title"></strong><span id="gal-view-count" aria-live="polite"></span></p><button id="gal-close" type="button" aria-label="Cerrar visor" autofocus>&times;</button></div>
-    <div class="gal-view-stage"><button id="gal-prev" type="button" aria-label="Fotografía anterior">&lsaquo;</button><img id="gal-view-image" alt=""><button id="gal-next" type="button" aria-label="Fotografía siguiente">&rsaquo;</button></div>
-    <div class="gal-view-foot"><p class="gal-view-description" id="gal-view-description"></p>Usa las flechas para navegar y Esc para cerrar.</div>
+    <div class="gal-view-head">
+      <p>
+        <strong id="gal-view-title"></strong>
+        <span id="gal-view-count" aria-live="polite"></span>
+      </p>
+      <button id="gal-close" type="button" aria-label="Cerrar visor" autofocus>&times;</button>
+    </div>
+    <div class="gal-view-stage">
+      <button id="gal-prev" type="button" aria-label="Fotografía anterior">&lsaquo;</button>
+      <img id="gal-view-image" alt="">
+      <button id="gal-next" type="button" aria-label="Fotografía siguiente">&rsaquo;</button>
+    </div>
+    <div class="gal-view-foot">
+      <p class="gal-view-description" id="gal-view-description"></p>
+      Usa las flechas para navegar y Esc para cerrar.
+    </div>
   </dialog>
-
-
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/main.js"></script>
-  <script>
-(() => {
-  'use strict';
-  const groups = [{"id": "certamen", "title": "Certamen de proyectos", "desc": "Exposición y presentación de proyectos de innovación.", "count": 19}, {"id": "cortometraje", "title": "Cortometraje InnovAcción", "desc": "Registro fotográfico de la actividad de cortometraje.", "count": 20}, {"id": "hackatec", "title": "HackaTec", "desc": "Momentos de colaboración y desarrollo de soluciones.", "count": 19}, {"id": "innobotica", "title": "InnoBótica", "desc": "Participación en la actividad de robótica.", "count": 20}, {"id": "pitch", "title": "Pitch", "desc": "Presentaciones y comunicación de propuestas.", "count": 20}];
-  // Descripciones individuales en el orden de las fotografías de cada actividad.
-  const descriptions = {
-  "certamen": [
-    "Exposición de un proyecto frente a una pantalla en el aula.",
-    "Equipo de participantes reunido frente a la presentación de su proyecto.",
-    "Integrantes de un equipo durante su exposición ante el público.",
-    "Stand con plantas, recipientes de barro y carteles informativos.",
-    "Materiales de colores y equipo de cómputo en una mesa de demostración.",
-    "Dispositivo electrónico verde junto a una computadora y componentes.",
-    "Material informativo del proyecto NED mostrado en el área de exposición.",
-    "Cartel de LUVIA BioEnergy System en un espacio de demostración.",
-    "Stand UAKAX con productos exhibidos y elementos decorativos.",
-    "Pantalla interactiva con gráficos y materiales de colores en un stand.",
-    "Estructura de exhibición con elementos suspendidos y señalización.",
-    "Detalle de los recipientes de barro y las plantas del stand.",
-    "Prototipo mecánico de estructura azul presentado en la exposición.",
-    "Equipo de cinco integrantes frente a una pantalla de presentación.",
-    "Tres integrantes posan juntos en el aula de exposiciones.",
-    "Participantes con vestimenta formal durante una presentación grupal.",
-    "Pantalla con el nombre VISUTECH y un gráfico de gafas.",
-    "Diapositiva del proyecto HYDROSS mostrada en una pantalla.",
-    "Diapositiva del proyecto CONNECT en el aula de presentaciones."
-  ],
-  "cortometraje": [
-    "Vista del público reunido en un recinto con una pantalla al frente.",
-    "Asistentes frente a un presídium instalado en el recinto del evento.",
-    "Exposición ante el público en una sala con asientos verdes.",
-    "Participante junto a una diapositiva proyectada en el auditorio.",
-    "Grupo de participantes al frente de la sala durante una exposición.",
-    "Proyección de una escena audiovisual ante los asistentes.",
-    "Equipo al frente del auditorio junto a una pantalla de proyección.",
-    "Integrantes de un equipo junto a la presentación de su trabajo.",
-    "Público observando una proyección audiovisual en la sala.",
-    "Presentación de INERCIA ante los asistentes del auditorio.",
-    "Exposición con una diapositiva que contiene una ilustración a color.",
-    "Participante explicando un material visual proyectado ante el público.",
-    "Equipo reunido junto a la pantalla durante su presentación.",
-    "Participantes al frente del aula junto a una computadora proyectada.",
-    "Vista panorámica de la asistencia en el recinto del evento.",
-    "Personas reunidas frente al escenario durante una actividad colectiva.",
-    "Vista exterior del edificio con una lona del evento sobre el acceso.",
-    "Grupo de asistentes reunido cerca de la entrada del edificio.",
-    "Asistentes observando una proyección en el auditorio.",
-    "Presentación de material gráfico con una participante junto a la pantalla."
-  ],
-  "hackatec": [
-    "Asistentes reunidos en un salón durante una presentación proyectada.",
-    "Participantes conversando de pie con personal acreditado.",
-    "Grupos de asistentes reunidos en un espacio de actividades.",
-    "Vista general del recinto con mesas de trabajo y participantes.",
-    "Área de trabajo con mesas y equipos durante una jornada de actividades.",
-    "Participantes junto a las mesas instaladas cerca de las gradas.",
-    "Área de actividades con una exhibición decorada con globos.",
-    "Conversación grupal junto a las estaciones de trabajo.",
-    "Participantes de pie intercambiando ideas junto a las mesas.",
-    "Personas conversando con asistentes sentados en el área de trabajo.",
-    "Mesa con computadora, herramientas y un multímetro digital.",
-    "Equipo de cómputo y cables sobre una estación de trabajo.",
-    "Participantes junto a un elemento decorativo de color blanco.",
-    "Fotografía grupal de asistentes reunidos en las gradas del recinto.",
-    "Vista frontal del grupo reunido en las gradas durante el evento.",
-    "Asistentes desplazándose entre las mesas de trabajo del recinto.",
-    "Participante manipulando materiales sobre una mesa de exhibición.",
-    "Vista panorámica de los equipos distribuidos en el área de trabajo.",
-    "Presentación ante un grupo de asistentes en una sala con proyector."
-  ],
-  "innobotica": [
-    "Vista del área de competencia con una pista circular señalizada.",
-    "Participantes ajustando dispositivos sobre una pista de seguimiento.",
-    "Grupo de participantes reunido alrededor de una mesa de trabajo.",
-    "Exposición de información técnica ante un grupo de asistentes.",
-    "Vista general de las pistas y del público en el recinto de robótica.",
-    "Participantes junto a una mesa con equipo de trabajo y una computadora.",
-    "Grupo reunido junto a las ventanas del espacio de competencia.",
-    "Pistas circulares de robótica con participantes y público alrededor.",
-    "Equipo reunido detrás de su mesa con robots y materiales de trabajo.",
-    "Participantes ajustando un robot en una pista con trayectoria marcada.",
-    "Preparación de dispositivos robóticos sobre una pista circular.",
-    "Equipo supervisando un robot en una pista de seguimiento de línea.",
-    "Participante realizando ajustes en un dispositivo sobre la pista.",
-    "Participantes observando la pista circular del área de competencia.",
-    "Equipos organizando sus materiales en mesas junto a las pistas.",
-    "Participante con una computadora en una estación de trabajo identificada.",
-    "Dos participantes preparando un robot sobre una pista circular.",
-    "Vista amplia del recinto con circuitos y mesas de trabajo.",
-    "Asistentes reunidos en un salón para observar una presentación.",
-    "Participantes trabajando y conversando junto a las estaciones técnicas."
-  ],
-  "pitch": [
-    "Exposición de una propuesta con apoyo de diapositivas ante el público.",
-    "Participante presentando su propuesta frente a una mesa de asistentes.",
-    "Presentación individual en un aula con asientos azules.",
-    "Participante exponiendo ante personas sentadas en una mesa.",
-    "Público reunido en las gradas de un recinto del evento.",
-    "Participantes reunidos al frente de un salón con pantalla de proyección.",
-    "Grupo conversando frente al público durante una actividad en el aula.",
-    "Participantes intercambiando ideas en un pasillo del edificio.",
-    "Exposición individual ante un grupo reunido al fondo del salón.",
-    "Asistentes conversando cerca de la entrada de un aula.",
-    "Participante de pie frente a los asistentes en una sala de exposición.",
-    "Exposición individual ante una mesa de asistentes en el aula.",
-    "Dos participantes al frente del salón durante una presentación.",
-    "Participante explicando su propuesta frente a una mesa de asistentes.",
-    "Presentación individual ante un grupo sentado en el aula.",
-    "Grupo reunido en el escenario frente al público del evento.",
-    "Vista del escenario con participantes y asistentes durante una ceremonia.",
-    "Personas reunidas en el escenario durante una actividad protocolaria.",
-    "Grupo de participantes formado en el escenario ante el público.",
-    "Participantes posan con reconocimientos frente a los asistentes."
-  ]
-};
-  const base = 'img/galeria/desarrollo/';
-  const albums = document.getElementById('gal-albums');
-  const filters = document.getElementById('gal-filters');
-  const grid = document.getElementById('gal-grid');
-  const more = document.getElementById('gal-more');
-  const results = document.getElementById('gal-results');
-  const heading = document.getElementById('gal-photo-title');
-  const viewer = document.getElementById('gal-viewer');
-  const viewImage = document.getElementById('gal-view-image');
-  const viewTitle = document.getElementById('gal-view-title');
-  const viewCount = document.getElementById('gal-view-count');
-  const all = [];
-  // Alterna categorías en la vista general para mostrar variedad.
-  for (let n=1; n<=Math.max(...groups.map(g=>g.count)); n++) {
-    for (const g of groups) if (n<=g.count) {
-      const file = base + g.id + '/' + String(n).padStart(2,'0');
-      all.push({id:g.id,title:g.title,n,desc:descriptions[g.id][n-1],full:file+'.webp',thumb:file+'-mini.webp'});
-    }
-  }
-  let selected='all', shown=0, current=0, lastFocus=null;
-  const pageSize=12;
-  const activePhotos=()=>selected==='all'?all:all.filter(p=>p.id===selected);
-  groups.forEach(g=>{
-    const b=document.createElement('button');
-    b.type='button';b.className='gal-album';b.dataset.category=g.id;b.setAttribute('aria-pressed','false');
-    b.innerHTML=`<img src="${base+g.id}/01-mini.webp" alt="" loading="lazy" decoding="async"><span class="gal-album-copy"><span class="gal-album-title">${g.title}</span><span class="gal-album-meta"><span>${g.count} fotos</span><strong>Ver &rarr;</strong></span></span>`;
-    b.setAttribute('aria-label',`Ver ${g.title}: ${g.count} fotografías`);
-    b.addEventListener('click',()=>{select(g.id);heading.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
-    albums.appendChild(b);
-  });
-  [{id:'all',title:'Todas',count:all.length},...groups].forEach(g=>{
-    const b=document.createElement('button');b.type='button';b.className='gal-filter';b.dataset.category=g.id;
-    b.textContent=`${g.title} (${g.count})`;b.setAttribute('aria-pressed',String(g.id===selected));
-    b.addEventListener('click',()=>select(g.id));filters.appendChild(b);
-  });
-  function select(id){
-    selected=id;shown=0;grid.replaceChildren();
-    document.querySelectorAll('.gal-filter,.gal-album').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===id)));
-    heading.textContent=id==='all'?'Todas las fotografías':groups.find(g=>g.id===id).title;
-    appendPhotos();
-  }
-  function appendPhotos(){
-    const photos=activePhotos();const end=Math.min(shown+pageSize,photos.length);
-    for(let i=shown;i<end;i++){
-      const p=photos[i],card=document.createElement('figure');
-      card.className='gal-photo';
-      const flip=document.createElement('button');flip.type='button';flip.className='gal-flip';
-      flip.setAttribute('aria-label',`Descripción de ${p.title}, fotografía ${p.n}: ${p.desc}`);
-      flip.setAttribute('aria-pressed','false');
-      flip.innerHTML=`<span class="gal-flip-inner"><span class="gal-flip-face gal-flip-front"><img src="${p.thumb}" alt="" loading="lazy" decoding="async"><span class="gal-flip-front-hint" aria-hidden="true">↻ Descripción</span></span><span class="gal-flip-face gal-flip-back" aria-hidden="true"><span class="gal-flip-mark">▤</span><span class="gal-flip-tag">INNOVATECNM 2026</span><span class="gal-flip-description"></span><span class="gal-flip-hint">Toca para girar</span></span></span>`;
-      flip.querySelector('.gal-flip-description').textContent=p.desc;
-      flip.addEventListener('click',()=>{const turned=card.classList.toggle('is-flipped');flip.setAttribute('aria-pressed',String(turned));});
-      // En escritorio el giro por cursor es temporal; en móvil se alterna con un toque.
-      flip.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){card.classList.remove('is-flipped');flip.setAttribute('aria-pressed','false');}});
-      const footer=document.createElement('figcaption');footer.className='gal-photo-footer';
-      const label=document.createElement('span');label.className='gal-photo-label';label.textContent=`${p.title} · ${String(p.n).padStart(2,'0')}`;
-      const b=document.createElement('button');b.type='button';b.className='gal-open';b.textContent='Ver';
-      b.setAttribute('aria-label',`Ampliar ${p.title}, fotografía ${p.n}: ${p.desc}`);
-      b.addEventListener('click',()=>openPhoto(i,b));
-      footer.append(label,b);card.append(flip,footer);grid.appendChild(card);
-    }
-    shown=end;results.textContent=`Mostrando ${shown} de ${photos.length} fotografías`;
-    more.hidden=shown>=photos.length;
-  }
-  function showPhoto(){
-    const photos=activePhotos(),p=photos[current];
-    viewImage.src=p.full;viewImage.alt=p.desc;
-    document.getElementById('gal-view-description').textContent=p.desc;
-    viewTitle.textContent=p.title;viewCount.textContent=`Fotografía ${current+1} de ${photos.length}`;
-  }
-  function openPhoto(i,button){current=i;lastFocus=button;showPhoto();viewer.showModal();document.body.style.overflow='hidden';}
-  function move(step){const total=activePhotos().length;current=(current+step+total)%total;showPhoto();}
-  document.getElementById('gal-prev').addEventListener('click',()=>move(-1));
-  document.getElementById('gal-next').addEventListener('click',()=>move(1));
-  document.getElementById('gal-close').addEventListener('click',()=>viewer.close());
-  viewer.addEventListener('click',e=>{if(e.target===viewer){const r=viewer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)viewer.close();}});
-  viewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}});
-  viewer.addEventListener('close',()=>{document.body.style.overflow='';lastFocus?.focus();});
-  more.addEventListener('click',appendPhotos);
-  select('all');
-})();
-  </script>
+  <script src="js/galeria-datos.js"></script>
+  <script src="js/galeria.js"></script>
 </body>
 
 </html>
