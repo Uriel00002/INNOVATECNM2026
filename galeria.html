@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería fotográfica | InnovaTecNM 2026</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/masestilos.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/memoria.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/galeria.css">
+</head>
+
+<body>
+  <header class="site-header fixed-top">
+    <div class="gov-bar">
+      <div class="container-fluid px-lg-5 d-flex justify-content-between align-items-center">
+        <div class="gov-brand">GOBIERNO DE <strong>MÉXICO</strong></div>
+        <nav aria-label="Gobierno de México">
+          <a href="#">Trámites</a>
+          <a href="#">Gobierno</a>
+          <a href="#" aria-label="Buscar"><i class="bi bi-search"></i></a>
+        </nav>
+      </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg main-navbar" aria-label="Navegación principal">
+      <div class="container-fluid px-lg-5">
+        <a class="navbar-brand d-flex align-items-center gap-3" href="./index.html">
+          <div class="brand-mark tecnm-mark">TecNM</div>
+          <span class="brand-divider"></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+          aria-controls="mainMenu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="./index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="./acercade.html">Organigrama</a></li>
+            <li class="nav-item"><a class="nav-link" href="./sede.html">Sede</a></li>
+            <li class="nav-item"><a class="nav-link" href="./programa.html">Programa</a></li>
+            <li class="nav-item"><a class="nav-link" href="./reuniones.html">Reuniones</a></li>
+            <li class="nav-item"><a class="nav-link" href="./participantes.html">Participantes</a></li>
+            <li class="nav-item"><a class="nav-link" href="./ceremonia.html">Ceremonias</a></li>
+            <li class="nav-item"><a class="nav-link" href="./desarrollo.html">Desarrollo</a></li>
+            <li class="nav-item"><a class="nav-link" href="./extra.html">Otras Actividades</a></li>
+            <li class="nav-item"><a class="nav-link" href="./visitas.html">Visita</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="./galeria.html">Galería</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="gal-page" id="galeria-principal">
+    <section class="gal-hero" aria-labelledby="gal-title">
+      <div class="gal-hero-copy">
+        <span class="gal-kicker">Memoria fotográfica · InnovaTecNM 2026</span>
+        <h1 id="gal-title">Galería fotográfica</h1>
+        <p>Explora los momentos que forman parte de las actividades de innovación, tecnología y creatividad de InnovaTecNM 2026.</p>
+        <div class="gal-stats">
+          <span><strong>98</strong>Fotografías</span>
+          <span><strong>5</strong>Galerías</span>
+        </div>
+      </div>
+      <div class="gal-hero-image" role="img" aria-label="Fotografía del certamen de proyectos"></div>
+    </section>
+    <section aria-labelledby="gal-album-title">
+      <div class="gal-heading">
+        <div>
+          <h2 id="gal-album-title">Explora por actividad</h2>
+          <p>Selecciona una galería para conocer su registro fotográfico.</p>
+        </div>
+      </div>
+      <div class="gal-albums" id="gal-albums"></div>
+    </section>
+    <section aria-labelledby="gal-photo-title">
+      <div class="gal-heading">
+        <div>
+          <h2 id="gal-photo-title">Todas las fotografías</h2>
+          <p>Pasa el mouse sobre una fotografía para leer su descripción. En celular, tócala. Usa Ver para ampliarla.</p>
+        </div>
+        <span class="gal-results" id="gal-results" role="status" aria-live="polite"></span>
+      </div>
+      <div class="gal-toolbar" id="gal-filters" role="group" aria-label="Filtrar fotografías por actividad"></div>
+      <div class="gal-grid" id="gal-grid"></div>
+      <div class="gal-more-wrap">
+        <button type="button" class="gal-more" id="gal-more" hidden>Ver más fotografías &darr;</button>
+      </div>
+      <noscript><p>Activa JavaScript para consultar la galería interactiva.</p></noscript>
+    </section>
+  </main>
+  <dialog class="gal-viewer" id="gal-viewer" aria-labelledby="gal-view-title">
+    <div class="gal-view-head">
+      <p>
+        <strong id="gal-view-title"></strong>
+        <span id="gal-view-count" aria-live="polite"></span>
+      </p>
+      <button id="gal-close" type="button" aria-label="Cerrar visor" autofocus>&times;</button>
+    </div>
+    <div class="gal-view-stage">
+      <button id="gal-prev" type="button" aria-label="Fotografía anterior">&lsaquo;</button>
+      <img id="gal-view-image" alt="">
+      <button id="gal-next" type="button" aria-label="Fotografía siguiente">&rsaquo;</button>
+    </div>
+    <div class="gal-view-foot">
+      <p class="gal-view-description" id="gal-view-description"></p>
+      Usa las flechas para navegar y Esc para cerrar.
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/galeria-datos.js"></script>
+  <script src="js/galeria.js"></script>
+</body>
+
+</html>
